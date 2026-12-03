@@ -1,0 +1,192 @@
+name: smp-api-tests
+
+x-java: &java
+  image: eclipse-temurin:21-jre-alpine
+  command: ["java", "-jar", "/app/service.jar"]
+  environment: &java-env
+    PORT: "8080"
+    SERVER_PORT: "8080"
+    JAVA_TOOL_OPTIONS: -Xms32m -Xmx160m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=2
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    POSTGRES_USER: api_test
+    POSTGRES_PASSWORD: api_test
+    POSTGRES_DB: api_test
+    SPRING_RABBITMQ_HOST: rabbitmq
+    SPRING_RABBITMQ_PORT: "5672"
+    SPRING_RABBITMQ_USERNAME: api_test
+    SPRING_RABBITMQ_PASSWORD: api_test
+  mem_limit: 384m
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: api_test
+      POSTGRES_PASSWORD: api_test
+      POSTGRES_DB: api_test
+    volumes:
+      - api-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U api_test -d api_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+
+  rabbitmq:
+    image: rabbitmq:3.13-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: api_test
+      RABBITMQ_DEFAULT_PASS: api_test
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: +S 2:2
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  proxy:
+    image: python:3.13-alpine
+    command: ["python", "-u", "/app/proxy.py"]
+    volumes:
+      - ./fixtures/proxy.py:/app/proxy.py:ro
+    ports:
+      - "127.0.0.1:19000:9000"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  bin-lookup:
+    <<: *java
+    volumes:
+      - ../bin-lookup/target/bin-lookup-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18096:8080"
+
+  card-management:
+    <<: *java
+    volumes:
+      - ../card-management/target/card-management-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18081:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  authorization:
+    <<: *java
+    environment:
+      <<: *java-env
+      CARD_MGMT_URL: http://proxy:8081
+      BIN_LOOKUP_URL: http://bin-lookup:8080
+    volumes:
+      - ../authorization/target/authorization-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18083:8080"
+    depends_on:
+      card-management:
+        condition: service_started
+      proxy:
+        condition: service_started
+
+  transaction-logger:
+    <<: *java
+    environment:
+      <<: *java-env
+      SPRING_AMQP_DESERIALIZATION_TRUST_ALL: "true"
+    volumes:
+      - ../transaction-logger/target/transaction-logger-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18088:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  switch:
+    <<: *java
+    environment:
+      <<: *java-env
+      AUTH_URL: http://proxy:8083
+      LOGGER_URL: http://transaction-logger:8080
+      MERCHANT_URL: http://merchant-acquirer:8080
+      SPRING_RABBITMQ_HOST: proxy
+    volumes:
+      - ../switch/target/switch-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18082:8080"
+    depends_on:
+      authorization:
+        condition: service_started
+      transaction-logger:
+        condition: service_started
+      proxy:
+        condition: service_started
+
+  gateway:
+    <<: *java
+    environment:
+      <<: *java-env
+      SWITCH_URL: http://switch:8080
+      AUTH_URL: http://authorization:8080
+      CARD_MGMT_URL: http://card-management:8080
+      LOGGER_URL: http://transaction-logger:8080
+      TERMINAL_SIM_URL: http://terminal-simulator:8080
+      MERCHANT_SIM_URL: http://merchant-acquirer:8080
+    volumes:
+      - ../gateway/target/gateway-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      switch:
+        condition: service_started
+
+  terminal-simulator:
+    <<: *java
+    environment:
+      <<: *java-env
+      GATEWAY_URL: http://proxy:8080
+      CARD_MGMT_URL: http://proxy:8081
+    volumes:
+      - ../terminal-simulator/target/terminal-simulator-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18085:8080"
+
+  gateway-limits:
+    <<: *java
+    environment:
+      <<: *java-env
+      SWITCH_URL: http://switch:8080
+      AUTH_URL: http://authorization:8080
+      CARD_MGMT_URL: http://proxy:8081
+      LOGGER_URL: http://transaction-logger:8080
+      TERMINAL_SIM_URL: http://terminal-simulator:8080
+      MERCHANT_SIM_URL: http://merchant-acquirer:8080
+      TRANSACTIONS_RATE_LIMIT_CAPACITY: "1"
+      TRANSACTIONS_RATE_LIMIT_REFILL_PER_SECOND: "0.2"
+      CIRCUIT_BREAKER_FAILURE_THRESHOLD: "3"
+      CIRCUIT_BREAKER_OPEN_DURATION: 1s
+    volumes:
+      - ../gateway/target/gateway-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18090:8080"
+
+  merchant-acquirer:
+    <<: *java
+    environment:
+      <<: *java-env
+      GATEWAY_URL: http://proxy:8080
+      SPRING_FLYWAY_BASELINE_VERSION: "0"
+    volumes:
+      - ../merchant-acquirer/target/merchant-acquirer-1.0.0.jar:/app/service.jar:ro
+    ports:
+      - "127.0.0.1:18084:8080"
+    depends_on:
+      card-management:
+        condition: service_started
+
+volumes:
+  api-data:
