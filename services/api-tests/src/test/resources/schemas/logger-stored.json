@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "TransactionStoredResponse",
+  "type": "object",
+  "required": ["id", "status"],
+  "properties": {
+    "id": {"type": "string", "format": "uuid"},
+    "status": {"enum": ["stored"]}
+  },
+  "additionalProperties": false
+}

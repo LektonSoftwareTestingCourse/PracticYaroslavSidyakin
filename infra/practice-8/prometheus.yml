@@ -1,0 +1,75 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # Метрики брокера: backlog очередей, ready/unacked, publish/deliver rate.
+  # Требует включённого плагина rabbitmq_prometheus (см. docker-compose.yaml).
+  - job_name: rabbitmq
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - rabbitmq:15692
+        labels:
+          application: rabbitmq
+
+  - job_name: gateway
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - gateway:8080
+        labels:
+          application: gateway
+
+  - job_name: card-management
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - card-management:8080
+        labels:
+          application: card-management
+
+  - job_name: switch
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - switch:8080
+        labels:
+          application: switch
+
+  - job_name: authorization
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - authorization:8080
+        labels:
+          application: authorization
+
+  - job_name: terminal-simulator
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - terminal-simulator:8080
+        labels:
+          application: terminal-simulator
+
+  - job_name: merchant-acquirer
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - merchant-acquirer:8080
+        labels:
+          application: merchant-acquirer
+
+  - job_name: transaction-logger
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets:
+          - transaction-logger:8080
+        labels:
+          application: transaction-logger
+
+  - job_name: load-observer
+    metrics_path: /__observer/metrics
+    static_configs:
+      - targets: [load-observer:8080]

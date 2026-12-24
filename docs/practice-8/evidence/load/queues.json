@@ -1,0 +1,2582 @@
+[
+  {
+    "at": 1797524400.476418,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524405.676429,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524410.7226062,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524415.783823,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524420.824716,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 15,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 29,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524425.9813051,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524431.059286,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 1,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524436.097568,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 3,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524441.116656,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524446.129015,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 1,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524451.190292,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524456.221447,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524461.237441,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524466.254103,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524471.271214,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524476.2889862,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524481.316552,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524486.3342159,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524491.342936,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524496.354183,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 1,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524501.370771,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524506.389597,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524511.4034061,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524516.419324,
+    "phase": "warmup",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524520.4829829,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524525.494682,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524530.502765,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524535.518801,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524540.529417,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524545.545899,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524550.5604239,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524555.5721312,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524560.589617,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524565.5976121,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524570.6146839,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524575.637967,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524580.650843,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524585.667328,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524590.683646,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524595.700831,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524600.7196648,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524605.7304142,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524610.743169,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524615.7530298,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524620.771059,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524625.784016,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524630.798931,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524635.8191628,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524640.835123,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524645.851348,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524650.8655648,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524655.882027,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524660.899766,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524665.916537,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524670.932853,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524675.946327,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524680.954101,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524685.968811,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524690.982205,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524696.000077,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524701.031631,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524706.0469918,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524711.063821,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524716.080411,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524721.0954292,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524726.102808,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 1,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524731.113148,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524736.135941,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524741.1455948,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524746.1642811,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524751.17897,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524756.193027,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524761.2014909,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524766.21743,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524771.236592,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524776.247443,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524781.2648478,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524786.3160791,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524791.341044,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524796.363827,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524801.381911,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 1,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524806.3928618,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524811.405468,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524816.4127638,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524821.4298549,
+    "phase": "measure",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  },
+  {
+    "at": 1797524824.0944362,
+    "phase": "drained",
+    "queues": [
+      {
+        "name": "card-notifications",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "card-notifications-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      },
+      {
+        "name": "transaction-log",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 1
+      },
+      {
+        "name": "transaction-log-dlq",
+        "messages_ready": 0,
+        "messages_unacknowledged": 0,
+        "consumers": 0
+      }
+    ]
+  }
+]

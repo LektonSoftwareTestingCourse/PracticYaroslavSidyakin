@@ -1,0 +1,1345 @@
+{
+  "build": "practice-7-bugs",
+  "images": [
+    {
+      "service": "practice7-card-management",
+      "image": "ghcr.io/lektonsoftwaretestingcourse/smp-card-management:practice-7-bugs",
+      "id": "sha256:a22cc4c6e063a25f74d5d86d1af0d2480faec78ff30929d77938332f6e4755b1"
+    },
+    {
+      "service": "practice7-switch",
+      "image": "ghcr.io/lektonsoftwaretestingcourse/smp-switch:practice-7-bugs",
+      "id": "sha256:522c18f95c688616753593030153753d955a0cde92ecbfd7c550140ce8a7a9ff"
+    },
+    {
+      "service": "practice7-authorization",
+      "image": "ghcr.io/lektonsoftwaretestingcourse/smp-authorization:practice-7-bugs",
+      "id": "sha256:0f569d7b88c23f0de1e5e128e0fa2c4579236ec1d5dcb37ccf5a240539608ee7"
+    }
+  ],
+  "summary": "{'tests': 5, 'failures': 3, 'errors': 0, 'skipped': 0}\nreverse_order=False",
+  "scenarios": {
+    "SC-002": {
+      "activate-card-request": {
+        "body": {
+          "status": "ACTIVE"
+        },
+        "url": "http://127.0.0.1:32814/api/cards/4000003678818853",
+        "method": "PATCH"
+      },
+      "activate-card-response": {
+        "body": {
+          "id": "b76142c5-36a1-49fb-8763-a1b513676d0f",
+          "pan": "4000003678818853",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 5000,
+          "monthlyLimit": 20000,
+          "availableBalance": 500,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:06:40.616028Z"
+        },
+        "httpStatus": 200
+      },
+      "after-database": {
+        "cards": [
+          {
+            "id": "b76142c5-36a1-49fb-8763-a1b513676d0f",
+            "pan": "4000003678818853",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "5000",
+            "monthly_limit": "20000",
+            "available_balance": "-1",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:06:40.616028"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "70f5f27d-bcf8-4b26-acbb-88e5b7022e27",
+            "pan": "4000003678818853",
+            "reservation_amount": "501",
+            "rrn": "634400000001",
+            "status": "RESERVED",
+            "created_at": "2026-12-10 16:06:41.084377",
+            "updated_at": "2026-12-10 16:06:41.084393"
+          }
+        ],
+        "reservation_rollbacks": [],
+        "limit_usage": [
+          {
+            "id": "f648c9e4-1fc7-4f90-af10-e7c3d0a87ecb",
+            "daily_amount": "501.00",
+            "monthly_amount": "501.00",
+            "pan": "4000003678818853",
+            "updated_at": "2026-12-10 16:06:41.064999",
+            "usage_date": "2026-12-10"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "6ce56738-31ea-4265-8c0f-4391acc45375",
+            "mti": "0100",
+            "stan": "551541",
+            "rrn": null,
+            "pan": "4000003678818853",
+            "processing_code": "000000",
+            "amount": "501",
+            "currency_code": "643",
+            "terminal_id": "3B6EA7F3",
+            "terminal_type": "POS",
+            "merchant_id": "MERCHA6E1837249",
+            "mcc": "5411",
+            "acquirer_id": "ACQ001",
+            "issuer_id": "ISS001",
+            "acquiring_fee": null,
+            "status": "DECLINED",
+            "decline_reason": "INSUFFICIENT_FUNDS",
+            "auth_code": null,
+            "processing_time_ms": "135",
+            "transmission_date_time": "2026-12-10 13:00:00.0",
+            "created_at": "2026-12-10 16:06:41.165848"
+          }
+        ],
+        "notifications": [
+          {
+            "id": "df45efe4-6f7c-422d-a3f5-41f9968e269a",
+            "event_type": "CardServicePatchEvent",
+            "routing_key": "card.CardServicePatchEvent",
+            "payload": "{\"pan\": \"4000003678818853\"}",
+            "received_at": "2026-12-10 16:06:41.039549"
+          }
+        ]
+      },
+      "before-database": {
+        "cards": [
+          {
+            "id": "b76142c5-36a1-49fb-8763-a1b513676d0f",
+            "pan": "4000003678818853",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "5000",
+            "monthly_limit": "20000",
+            "available_balance": "500",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:06:40.616028"
+          }
+        ],
+        "reservations": [],
+        "reservation_rollbacks": [],
+        "limit_usage": [],
+        "transactions": [],
+        "notifications": []
+      },
+      "create-card-request": {
+        "body": {
+          "currencyCode": "643",
+          "cardholderName": "IVAN SIDYAKIN",
+          "dailyLimit": 5000,
+          "bin": "400000",
+          "initialBalance": 500,
+          "monthlyLimit": 20000
+        },
+        "url": "http://127.0.0.1:32814/api/cards",
+        "method": "POST"
+      },
+      "create-card-response": {
+        "body": {
+          "id": "b76142c5-36a1-49fb-8763-a1b513676d0f",
+          "pan": "4000003678818853",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 5000,
+          "monthlyLimit": 20000,
+          "availableBalance": 500,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:06:40.616027753Z"
+        },
+        "httpStatus": 201
+      },
+      "declined-database": {
+        "cards": [
+          {
+            "id": "b76142c5-36a1-49fb-8763-a1b513676d0f",
+            "pan": "4000003678818853",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "5000",
+            "monthly_limit": "20000",
+            "available_balance": "-1",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:06:40.616028"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "70f5f27d-bcf8-4b26-acbb-88e5b7022e27",
+            "pan": "4000003678818853",
+            "reservation_amount": "501",
+            "rrn": "634400000001",
+            "status": "RESERVED",
+            "created_at": "2026-12-10 16:06:41.084377",
+            "updated_at": "2026-12-10 16:06:41.084393"
+          }
+        ],
+        "reservation_rollbacks": [],
+        "limit_usage": [
+          {
+            "id": "f648c9e4-1fc7-4f90-af10-e7c3d0a87ecb",
+            "daily_amount": "501.00",
+            "monthly_amount": "501.00",
+            "pan": "4000003678818853",
+            "updated_at": "2026-12-10 16:06:41.064999",
+            "usage_date": "2026-12-10"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "6ce56738-31ea-4265-8c0f-4391acc45375",
+            "mti": "0100",
+            "stan": "551541",
+            "rrn": null,
+            "pan": "4000003678818853",
+            "processing_code": "000000",
+            "amount": "501",
+            "currency_code": "643",
+            "terminal_id": "3B6EA7F3",
+            "terminal_type": "POS",
+            "merchant_id": "MERCHA6E1837249",
+            "mcc": "5411",
+            "acquirer_id": "ACQ001",
+            "issuer_id": "ISS001",
+            "acquiring_fee": null,
+            "status": "DECLINED",
+            "decline_reason": "INSUFFICIENT_FUNDS",
+            "auth_code": null,
+            "processing_time_ms": "135",
+            "transmission_date_time": "2026-12-10 13:00:00.0",
+            "created_at": "2026-12-10 16:06:41.165848"
+          }
+        ],
+        "notifications": [
+          {
+            "id": "df45efe4-6f7c-422d-a3f5-41f9968e269a",
+            "event_type": "CardServicePatchEvent",
+            "routing_key": "card.CardServicePatchEvent",
+            "payload": "{\"pan\": \"4000003678818853\"}",
+            "received_at": "2026-12-10 16:06:41.039549"
+          }
+        ]
+      },
+      "keys": {
+        "terminalId": "3B6EA7F3",
+        "stan": "551541",
+        "pan": "4000003678818853",
+        "merchantId": "MERCHA6E1837249"
+      },
+      "logger-search-request": {
+        "body": "",
+        "url": "http://127.0.0.1:32814/api/transactions/search?pan=4000003678818853",
+        "method": "GET"
+      },
+      "logger-search-response": {
+        "body": {
+          "total": 1,
+          "transactions": [
+            {
+              "id": "6ce56738-31ea-4265-8c0f-4391acc45375",
+              "mti": "0100",
+              "stan": "551541",
+              "rrn": null,
+              "pan": "4000003678818853",
+              "processingCode": "000000",
+              "amount": 501,
+              "currencyCode": "643",
+              "terminalId": "3B6EA7F3",
+              "terminalType": "POS",
+              "merchantId": "MERCHA6E1837249",
+              "mcc": "5411",
+              "acquirerId": "ACQ001",
+              "issuerId": "ISS001",
+              "acquiringFee": null,
+              "status": "DECLINED",
+              "declineReason": "INSUFFICIENT_FUNDS",
+              "authCode": null,
+              "processingTimeMs": 135,
+              "transmissionDateTime": "2026-12-10T10:00:00Z",
+              "createdAt": "2026-12-10T13:06:41.165848Z"
+            }
+          ]
+        },
+        "httpStatus": 200
+      },
+      "notifications-request": {
+        "body": "",
+        "url": "http://127.0.0.1:32810/api/notifications?size=500",
+        "method": "GET"
+      },
+      "notifications-response": {
+        "body": {
+          "content": [
+            {
+              "id": "df45efe4-6f7c-422d-a3f5-41f9968e269a",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000003678818853\"}",
+              "receivedAt": "2026-12-10T13:06:41.039549Z"
+            },
+            {
+              "id": "12e24a72-6b59-4825-adc4-17368f908940",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:41.017768Z"
+            },
+            {
+              "id": "2e51add1-42fb-4fb4-a728-efa63bed1a83",
+              "eventType": "CardServiceReserveEvent",
+              "routingKey": "card.CardServiceReserveEvent",
+              "payload": "{\"pan\": \"4000002163336413\", \"rrn\": \"634400000000\", \"amount\": 1500}",
+              "receivedAt": "2026-12-10T13:06:37.948912Z"
+            },
+            {
+              "id": "08b01601-ff83-439c-83ac-269270cb744c",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000002163336413\"}",
+              "receivedAt": "2026-12-10T13:06:35.889303Z"
+            },
+            {
+              "id": "7540b0f1-e1e4-47d3-8b44-3a39866361f0",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:34.923299Z"
+            }
+          ],
+          "pageable": {
+            "pageNumber": 0,
+            "pageSize": 500,
+            "sort": {
+              "unsorted": false,
+              "sorted": true,
+              "empty": false
+            },
+            "offset": 0,
+            "unpaged": false,
+            "paged": true
+          },
+          "totalPages": 1,
+          "totalElements": 5,
+          "last": true,
+          "numberOfElements": 5,
+          "first": true,
+          "size": 500,
+          "number": 0,
+          "sort": {
+            "unsorted": false,
+            "sorted": true,
+            "empty": false
+          },
+          "empty": false
+        },
+        "httpStatus": 200
+      },
+      "purchase-request": {
+        "body": {
+          "stan": "551541",
+          "processingCode": "000000",
+          "acquirerId": "ACQ001",
+          "mti": "0100",
+          "mcc": "5411",
+          "terminalType": "POS",
+          "transmissionDateTime": "2026-12-10T10:00:00Z",
+          "currencyCode": "643",
+          "pan": "4000003678818853",
+          "merchantId": "MERCHA6E1837249",
+          "amount": 501,
+          "terminalId": "3B6EA7F3"
+        },
+        "url": "http://127.0.0.1:32814/api/transactions",
+        "method": "POST"
+      },
+      "purchase-response": {
+        "body": {
+          "mti": "0100",
+          "stan": "551541",
+          "rrn": null,
+          "authCode": null,
+          "responseCode": "51",
+          "status": "DECLINED",
+          "declineReason": "INSUFFICIENT_FUNDS",
+          "processingTimeMs": 135
+        },
+        "httpStatus": 200
+      },
+      "result": {
+        "failure": "java.lang.AssertionError: The following asserts failed:\n\tUnchanged balance: -1 expected [0] but found [-1],\n\tNo reservation expected [true] but found [false],\n\tNo limit update expected [true] but found [false]",
+        "success": false,
+        "method": "shouldDeclinePurchaseWhenBalanceIsInsufficient"
+      }
+    },
+    "SC-003": {
+      "activate-card-request": {
+        "body": {
+          "status": "ACTIVE"
+        },
+        "url": "http://127.0.0.1:32814/api/cards/4000005287934492",
+        "method": "PATCH"
+      },
+      "activate-card-response": {
+        "body": {
+          "id": "96dc716a-817b-4884-9c77-279aa100b798",
+          "pan": "4000005287934492",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 1000,
+          "monthlyLimit": 20000,
+          "availableBalance": 10000,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:06:42.048974Z"
+        },
+        "httpStatus": 200
+      },
+      "after-database": {
+        "cards": [
+          {
+            "id": "96dc716a-817b-4884-9c77-279aa100b798",
+            "pan": "4000005287934492",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "1000",
+            "monthly_limit": "20000",
+            "available_balance": "10000",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:06:42.048974"
+          }
+        ],
+        "reservations": [],
+        "reservation_rollbacks": [],
+        "limit_usage": [
+          {
+            "id": "9ae90e76-4fbf-4af6-a319-b7a9f53d85e3",
+            "daily_amount": "1001.00",
+            "monthly_amount": "1001.00",
+            "pan": "4000005287934492",
+            "updated_at": "2026-12-10 16:06:42.427554",
+            "usage_date": "2026-12-10"
+          }
+        ],
+        "transactions": [],
+        "notifications": [
+          {
+            "id": "b5a44356-ee12-4bf9-ad9f-7d5b248d9780",
+            "event_type": "CardServicePatchEvent",
+            "routing_key": "card.CardServicePatchEvent",
+            "payload": "{\"pan\": \"4000005287934492\"}",
+            "received_at": "2026-12-10 16:06:43.107836"
+          }
+        ]
+      },
+      "before-database": {
+        "cards": [
+          {
+            "id": "96dc716a-817b-4884-9c77-279aa100b798",
+            "pan": "4000005287934492",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "1000",
+            "monthly_limit": "20000",
+            "available_balance": "10000",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:06:42.048974"
+          }
+        ],
+        "reservations": [],
+        "reservation_rollbacks": [],
+        "limit_usage": [],
+        "transactions": [],
+        "notifications": []
+      },
+      "create-card-request": {
+        "body": {
+          "currencyCode": "643",
+          "cardholderName": "IVAN SIDYAKIN",
+          "dailyLimit": 1000,
+          "bin": "400000",
+          "initialBalance": 10000,
+          "monthlyLimit": 20000
+        },
+        "url": "http://127.0.0.1:32814/api/cards",
+        "method": "POST"
+      },
+      "create-card-response": {
+        "body": {
+          "id": "96dc716a-817b-4884-9c77-279aa100b798",
+          "pan": "4000005287934492",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 1000,
+          "monthlyLimit": 20000,
+          "availableBalance": 10000,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:06:42.048974370Z"
+        },
+        "httpStatus": 201
+      },
+      "declined-database": {
+        "cards": [
+          {
+            "id": "96dc716a-817b-4884-9c77-279aa100b798",
+            "pan": "4000005287934492",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "1000",
+            "monthly_limit": "20000",
+            "available_balance": "10000",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:06:42.048974"
+          }
+        ],
+        "reservations": [],
+        "reservation_rollbacks": [],
+        "limit_usage": [
+          {
+            "id": "9ae90e76-4fbf-4af6-a319-b7a9f53d85e3",
+            "daily_amount": "1001.00",
+            "monthly_amount": "1001.00",
+            "pan": "4000005287934492",
+            "updated_at": "2026-12-10 16:06:42.427554",
+            "usage_date": "2026-12-10"
+          }
+        ],
+        "transactions": [],
+        "notifications": []
+      },
+      "keys": {
+        "terminalId": "B84C9654",
+        "stan": "027828",
+        "pan": "4000005287934492",
+        "merchantId": "MERCH5EAD6BCEEE"
+      },
+      "logger-search-request": {
+        "body": "",
+        "url": "http://127.0.0.1:32814/api/transactions/search?pan=4000005287934492",
+        "method": "GET"
+      },
+      "logger-search-response": {
+        "body": {
+          "total": 0,
+          "transactions": []
+        },
+        "httpStatus": 200
+      },
+      "notifications-request": {
+        "body": "",
+        "url": "http://127.0.0.1:32810/api/notifications?size=500",
+        "method": "GET"
+      },
+      "notifications-response": {
+        "body": {
+          "content": [
+            {
+              "id": "b5a44356-ee12-4bf9-ad9f-7d5b248d9780",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000005287934492\"}",
+              "receivedAt": "2026-12-10T13:06:43.107836Z"
+            },
+            {
+              "id": "0d7abbe5-5cb6-4575-9de7-0b39ddda6156",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:43.098049Z"
+            },
+            {
+              "id": "42ce66e4-ad25-4819-8e95-363bc4628f2e",
+              "eventType": "CardServiceReserveEvent",
+              "routingKey": "card.CardServiceReserveEvent",
+              "payload": "{\"pan\": \"4000003678818853\", \"rrn\": \"634400000001\", \"amount\": 501}",
+              "receivedAt": "2026-12-10T13:06:42.076608Z"
+            },
+            {
+              "id": "df45efe4-6f7c-422d-a3f5-41f9968e269a",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000003678818853\"}",
+              "receivedAt": "2026-12-10T13:06:41.039549Z"
+            },
+            {
+              "id": "12e24a72-6b59-4825-adc4-17368f908940",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:41.017768Z"
+            },
+            {
+              "id": "2e51add1-42fb-4fb4-a728-efa63bed1a83",
+              "eventType": "CardServiceReserveEvent",
+              "routingKey": "card.CardServiceReserveEvent",
+              "payload": "{\"pan\": \"4000002163336413\", \"rrn\": \"634400000000\", \"amount\": 1500}",
+              "receivedAt": "2026-12-10T13:06:37.948912Z"
+            },
+            {
+              "id": "08b01601-ff83-439c-83ac-269270cb744c",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000002163336413\"}",
+              "receivedAt": "2026-12-10T13:06:35.889303Z"
+            },
+            {
+              "id": "7540b0f1-e1e4-47d3-8b44-3a39866361f0",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:34.923299Z"
+            }
+          ],
+          "pageable": {
+            "pageNumber": 0,
+            "pageSize": 500,
+            "sort": {
+              "unsorted": false,
+              "sorted": true,
+              "empty": false
+            },
+            "offset": 0,
+            "unpaged": false,
+            "paged": true
+          },
+          "totalPages": 1,
+          "totalElements": 8,
+          "last": true,
+          "numberOfElements": 8,
+          "first": true,
+          "size": 500,
+          "number": 0,
+          "sort": {
+            "unsorted": false,
+            "sorted": true,
+            "empty": false
+          },
+          "empty": false
+        },
+        "httpStatus": 200
+      },
+      "purchase-request": {
+        "body": {
+          "stan": "027828",
+          "processingCode": "000000",
+          "acquirerId": "ACQ001",
+          "mti": "0100",
+          "mcc": "5411",
+          "terminalType": "POS",
+          "transmissionDateTime": "2026-12-10T10:00:00Z",
+          "currencyCode": "643",
+          "pan": "4000005287934492",
+          "merchantId": "MERCH5EAD6BCEEE",
+          "amount": 1001,
+          "terminalId": "B84C9654"
+        },
+        "url": "http://127.0.0.1:32814/api/transactions",
+        "method": "POST"
+      },
+      "purchase-response": {
+        "body": {
+          "mti": "0100",
+          "stan": "027828",
+          "rrn": null,
+          "authCode": null,
+          "responseCode": "61",
+          "status": "DECLINED",
+          "declineReason": "EXCEEDS_AMOUNT_LIMIT",
+          "processingTimeMs": 42
+        },
+        "httpStatus": 200
+      },
+      "result": {
+        "failure": "java.lang.AssertionError: The following asserts failed:\n\tNo limit update expected [true] but found [false],\n\tLogger: Condition with alias 'Logger' didn't complete within 5 seconds because assertion condition defined as a Lambda expression in com.processing.e2e.practice7.E2eStack Logger transaction count expected [1] but found [0].",
+        "success": false,
+        "method": "shouldDeclinePurchaseWhenDailyLimitIsExceeded"
+      }
+    },
+    "SC-004": {
+      "activate-card-request": {
+        "body": {
+          "status": "ACTIVE"
+        },
+        "url": "http://127.0.0.1:32814/api/cards/4000006219971578",
+        "method": "PATCH"
+      },
+      "activate-card-response": {
+        "body": {
+          "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+          "pan": "4000006219971578",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 5000,
+          "monthlyLimit": 20000,
+          "availableBalance": 10000,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:07:24.170223Z"
+        },
+        "httpStatus": 200
+      },
+      "after-database": {
+        "cards": [
+          {
+            "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+            "pan": "4000006219971578",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "5000",
+            "monthly_limit": "20000",
+            "available_balance": "11500",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:07:24.170223"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "43f5592c-efd1-49e5-9047-c5286c0bf853",
+            "pan": "4000006219971578",
+            "reservation_amount": "1500",
+            "rrn": "634400001000",
+            "status": "ROLLED_BACK",
+            "created_at": "2026-12-10 16:07:25.068447",
+            "updated_at": "2026-12-10 16:07:25.55522"
+          }
+        ],
+        "reservation_rollbacks": [
+          {
+            "id": "9b2bb563-e376-4ef1-87a6-931ddf7d9bed",
+            "reservation_id": "43f5592c-efd1-49e5-9047-c5286c0bf853",
+            "pan": "4000006219971578",
+            "rollback_amount": "1500",
+            "rrn": "634400001000",
+            "created_at": "2026-12-10 16:07:25.068447"
+          },
+          {
+            "id": "a67db4d0-fbc0-4ae8-bb7b-f147bf330acb",
+            "reservation_id": "43f5592c-efd1-49e5-9047-c5286c0bf853",
+            "pan": "4000006219971578",
+            "rollback_amount": "1500",
+            "rrn": "634400001000",
+            "created_at": "2026-12-10 16:07:25.068447"
+          }
+        ],
+        "limit_usage": [
+          {
+            "id": "41fd2b67-6f0c-4090-9ffe-424ee1183985",
+            "daily_amount": "1500.00",
+            "monthly_amount": "1500.00",
+            "pan": "4000006219971578",
+            "updated_at": "2026-12-10 16:07:24.91851",
+            "usage_date": "2026-12-10"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "c532f642-c628-495a-b5d3-1c22071d7ff4",
+            "mti": "0100",
+            "stan": "816950",
+            "rrn": "634400001000",
+            "pan": "4000006219971578",
+            "processing_code": "000000",
+            "amount": "1500",
+            "currency_code": "643",
+            "terminal_id": "3CEC344B",
+            "terminal_type": "POS",
+            "merchant_id": "MERCH23B1EB44DF",
+            "mcc": "5411",
+            "acquirer_id": "ACQ001",
+            "issuer_id": "ISS001",
+            "acquiring_fee": null,
+            "status": "APPROVED",
+            "decline_reason": null,
+            "auth_code": "PQ0MSL",
+            "processing_time_ms": "393",
+            "transmission_date_time": "2026-12-10 13:00:00.0",
+            "created_at": "2026-12-10 16:07:25.141861"
+          }
+        ],
+        "notifications": [
+          {
+            "id": "ad3f4653-da07-4414-9afa-e5b62181bb89",
+            "event_type": "CardServicePatchEvent",
+            "routing_key": "card.CardServicePatchEvent",
+            "payload": "{\"pan\": \"4000006219971578\"}",
+            "received_at": "2026-12-10 16:07:24.555442"
+          },
+          {
+            "id": "495d5c34-96db-413b-8f85-9d19bfcdb8a6",
+            "event_type": "CardServiceReserveEvent",
+            "routing_key": "card.CardServiceReserveEvent",
+            "payload": "{\"pan\": \"4000006219971578\", \"rrn\": \"634400001000\", \"amount\": 1500}",
+            "received_at": "2026-12-10 16:07:25.570715"
+          },
+          {
+            "id": "0039c48b-4dce-4716-9383-d922086cd0c9",
+            "event_type": "CardServiceRollbackEvent",
+            "routing_key": "card.CardServiceRollbackEvent",
+            "payload": "{\"pan\": \"4000006219971578\", \"rrn\": \"634400001000\", \"amount\": 1500}",
+            "received_at": "2026-12-10 16:07:25.580792"
+          }
+        ]
+      },
+      "before-database": {
+        "cards": [
+          {
+            "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+            "pan": "4000006219971578",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "5000",
+            "monthly_limit": "20000",
+            "available_balance": "10000",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:07:24.170223"
+          }
+        ],
+        "reservations": [],
+        "reservation_rollbacks": [],
+        "limit_usage": [],
+        "transactions": [],
+        "notifications": []
+      },
+      "before-rollback-database": {
+        "cards": [
+          {
+            "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+            "pan": "4000006219971578",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "5000",
+            "monthly_limit": "20000",
+            "available_balance": "8500",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:07:24.170223"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "43f5592c-efd1-49e5-9047-c5286c0bf853",
+            "pan": "4000006219971578",
+            "reservation_amount": "1500",
+            "rrn": "634400001000",
+            "status": "RESERVED",
+            "created_at": "2026-12-10 16:07:25.068447",
+            "updated_at": "2026-12-10 16:07:25.068458"
+          }
+        ],
+        "reservation_rollbacks": [],
+        "limit_usage": [
+          {
+            "id": "41fd2b67-6f0c-4090-9ffe-424ee1183985",
+            "daily_amount": "1500.00",
+            "monthly_amount": "1500.00",
+            "pan": "4000006219971578",
+            "updated_at": "2026-12-10 16:07:24.91851",
+            "usage_date": "2026-12-10"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "c532f642-c628-495a-b5d3-1c22071d7ff4",
+            "mti": "0100",
+            "stan": "816950",
+            "rrn": "634400001000",
+            "pan": "4000006219971578",
+            "processing_code": "000000",
+            "amount": "1500",
+            "currency_code": "643",
+            "terminal_id": "3CEC344B",
+            "terminal_type": "POS",
+            "merchant_id": "MERCH23B1EB44DF",
+            "mcc": "5411",
+            "acquirer_id": "ACQ001",
+            "issuer_id": "ISS001",
+            "acquiring_fee": null,
+            "status": "APPROVED",
+            "decline_reason": null,
+            "auth_code": "PQ0MSL",
+            "processing_time_ms": "393",
+            "transmission_date_time": "2026-12-10 13:00:00.0",
+            "created_at": "2026-12-10 16:07:25.141861"
+          }
+        ],
+        "notifications": [
+          {
+            "id": "ad3f4653-da07-4414-9afa-e5b62181bb89",
+            "event_type": "CardServicePatchEvent",
+            "routing_key": "card.CardServicePatchEvent",
+            "payload": "{\"pan\": \"4000006219971578\"}",
+            "received_at": "2026-12-10 16:07:24.555442"
+          }
+        ]
+      },
+      "card-after-rollback-request": {
+        "body": "",
+        "url": "http://127.0.0.1:32814/api/cards/4000006219971578",
+        "method": "GET"
+      },
+      "card-after-rollback-response": {
+        "body": {
+          "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+          "pan": "4000006219971578",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 5000,
+          "monthlyLimit": 20000,
+          "availableBalance": 11500,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:07:24.170223Z"
+        },
+        "httpStatus": 200
+      },
+      "create-card-request": {
+        "body": {
+          "currencyCode": "643",
+          "cardholderName": "IVAN SIDYAKIN",
+          "dailyLimit": 5000,
+          "bin": "400000",
+          "initialBalance": 10000,
+          "monthlyLimit": 20000
+        },
+        "url": "http://127.0.0.1:32814/api/cards",
+        "method": "POST"
+      },
+      "create-card-response": {
+        "body": {
+          "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+          "pan": "4000006219971578",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 5000,
+          "monthlyLimit": 20000,
+          "availableBalance": 10000,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:07:24.170222729Z"
+        },
+        "httpStatus": 201
+      },
+      "keys": {
+        "terminalId": "3CEC344B",
+        "stan": "816950",
+        "pan": "4000006219971578",
+        "merchantId": "MERCH23B1EB44DF"
+      },
+      "logger-search-request": {
+        "body": "",
+        "url": "http://127.0.0.1:32814/api/transactions/search?pan=4000006219971578",
+        "method": "GET"
+      },
+      "logger-search-response": {
+        "body": {
+          "total": 1,
+          "transactions": [
+            {
+              "id": "c532f642-c628-495a-b5d3-1c22071d7ff4",
+              "mti": "0100",
+              "stan": "816950",
+              "rrn": "634400001000",
+              "pan": "4000006219971578",
+              "processingCode": "000000",
+              "amount": 1500,
+              "currencyCode": "643",
+              "terminalId": "3CEC344B",
+              "terminalType": "POS",
+              "merchantId": "MERCH23B1EB44DF",
+              "mcc": "5411",
+              "acquirerId": "ACQ001",
+              "issuerId": "ISS001",
+              "acquiringFee": null,
+              "status": "APPROVED",
+              "declineReason": null,
+              "authCode": "PQ0MSL",
+              "processingTimeMs": 393,
+              "transmissionDateTime": "2026-12-10T10:00:00Z",
+              "createdAt": "2026-12-10T13:07:25.141861Z"
+            }
+          ]
+        },
+        "httpStatus": 200
+      },
+      "notifications-request": {
+        "body": "",
+        "url": "http://127.0.0.1:32810/api/notifications?size=500",
+        "method": "GET"
+      },
+      "notifications-response": {
+        "body": {
+          "content": [
+            {
+              "id": "0039c48b-4dce-4716-9383-d922086cd0c9",
+              "eventType": "CardServiceRollbackEvent",
+              "routingKey": "card.CardServiceRollbackEvent",
+              "payload": "{\"pan\": \"4000006219971578\", \"rrn\": \"634400001000\", \"amount\": 1500}",
+              "receivedAt": "2026-12-10T13:07:25.580792Z"
+            },
+            {
+              "id": "495d5c34-96db-413b-8f85-9d19bfcdb8a6",
+              "eventType": "CardServiceReserveEvent",
+              "routingKey": "card.CardServiceReserveEvent",
+              "payload": "{\"pan\": \"4000006219971578\", \"rrn\": \"634400001000\", \"amount\": 1500}",
+              "receivedAt": "2026-12-10T13:07:25.570715Z"
+            },
+            {
+              "id": "ad3f4653-da07-4414-9afa-e5b62181bb89",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000006219971578\"}",
+              "receivedAt": "2026-12-10T13:07:24.555442Z"
+            },
+            {
+              "id": "ccb12363-d173-4335-9e59-ea646b173388",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:07:24.542393Z"
+            },
+            {
+              "id": "87c31097-a7a1-4c1e-a3a4-d9df0f76b593",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000006988866165\"}",
+              "receivedAt": "2026-12-10T13:06:49.195108Z"
+            },
+            {
+              "id": "8b50a663-89e8-427b-b2cf-5d6dde7e47d7",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:49.187712Z"
+            },
+            {
+              "id": "b5a44356-ee12-4bf9-ad9f-7d5b248d9780",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000005287934492\"}",
+              "receivedAt": "2026-12-10T13:06:43.107836Z"
+            },
+            {
+              "id": "0d7abbe5-5cb6-4575-9de7-0b39ddda6156",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:43.098049Z"
+            },
+            {
+              "id": "42ce66e4-ad25-4819-8e95-363bc4628f2e",
+              "eventType": "CardServiceReserveEvent",
+              "routingKey": "card.CardServiceReserveEvent",
+              "payload": "{\"pan\": \"4000003678818853\", \"rrn\": \"634400000001\", \"amount\": 501}",
+              "receivedAt": "2026-12-10T13:06:42.076608Z"
+            },
+            {
+              "id": "df45efe4-6f7c-422d-a3f5-41f9968e269a",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000003678818853\"}",
+              "receivedAt": "2026-12-10T13:06:41.039549Z"
+            },
+            {
+              "id": "12e24a72-6b59-4825-adc4-17368f908940",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:41.017768Z"
+            },
+            {
+              "id": "2e51add1-42fb-4fb4-a728-efa63bed1a83",
+              "eventType": "CardServiceReserveEvent",
+              "routingKey": "card.CardServiceReserveEvent",
+              "payload": "{\"pan\": \"4000002163336413\", \"rrn\": \"634400000000\", \"amount\": 1500}",
+              "receivedAt": "2026-12-10T13:06:37.948912Z"
+            },
+            {
+              "id": "08b01601-ff83-439c-83ac-269270cb744c",
+              "eventType": "CardServicePatchEvent",
+              "routingKey": "card.CardServicePatchEvent",
+              "payload": "{\"pan\": \"4000002163336413\"}",
+              "receivedAt": "2026-12-10T13:06:35.889303Z"
+            },
+            {
+              "id": "7540b0f1-e1e4-47d3-8b44-3a39866361f0",
+              "eventType": "CardServiceCreationEvent",
+              "routingKey": "card.CardServiceCreationEvent",
+              "payload": "{\"amount\": 1}",
+              "receivedAt": "2026-12-10T13:06:34.923299Z"
+            }
+          ],
+          "pageable": {
+            "pageNumber": 0,
+            "pageSize": 500,
+            "sort": {
+              "unsorted": false,
+              "sorted": true,
+              "empty": false
+            },
+            "offset": 0,
+            "unpaged": false,
+            "paged": true
+          },
+          "totalPages": 1,
+          "totalElements": 14,
+          "last": true,
+          "numberOfElements": 14,
+          "first": true,
+          "size": 500,
+          "number": 0,
+          "sort": {
+            "unsorted": false,
+            "sorted": true,
+            "empty": false
+          },
+          "empty": false
+        },
+        "httpStatus": 200
+      },
+      "purchase-request": {
+        "body": {
+          "stan": "816950",
+          "processingCode": "000000",
+          "acquirerId": "ACQ001",
+          "mti": "0100",
+          "mcc": "5411",
+          "terminalType": "POS",
+          "transmissionDateTime": "2026-12-10T10:00:00Z",
+          "currencyCode": "643",
+          "pan": "4000006219971578",
+          "merchantId": "MERCH23B1EB44DF",
+          "amount": 1500,
+          "terminalId": "3CEC344B"
+        },
+        "url": "http://127.0.0.1:32814/api/transactions",
+        "method": "POST"
+      },
+      "purchase-response": {
+        "body": {
+          "mti": "0100",
+          "stan": "816950",
+          "rrn": "634400001000",
+          "authCode": "PQ0MSL",
+          "responseCode": "00",
+          "status": "APPROVED",
+          "declineReason": null,
+          "processingTimeMs": 393
+        },
+        "httpStatus": 200
+      },
+      "result": {
+        "failure": "java.lang.AssertionError: The following asserts failed:\n\t{\"id\":\"d3890a6c-1d60-46f3-8afd-dff400796af7\",\"pan\":\"4000006219971578\",\"bin\":\"400000\",\"cardholderName\":\"IVAN SIDYAKIN\",\"expiryDate\":\"2029-12\",\"status\":\"ACTIVE\",\"currencyCode\":\"643\",\"dailyLimit\":5000,\"monthlyLimit\":20000,\"availableBalance\":11500,\"issuerId\":\"ISS001\",\"createdAt\":\"2026-12-10T13:07:24.170223Z\"} expected [409] but found [200],\n\tRestored balance: 11500 expected [0] but found [1],\n\tCard API balance: 11500 expected [0] but found [1],\n\tRollback count expected [1] but found [2]",
+        "success": false,
+        "method": "shouldRestoreBalanceOnlyOnceWhenRollbackIsRepeated"
+      },
+      "rollback-database": {
+        "cards": [
+          {
+            "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+            "pan": "4000006219971578",
+            "bin": "400000",
+            "cardholder_name": "IVAN SIDYAKIN",
+            "expiry_date": "1229",
+            "status": "ACTIVE",
+            "currency_code": "643",
+            "daily_limit": "5000",
+            "monthly_limit": "20000",
+            "available_balance": "11500",
+            "issuer_id": "ISS001",
+            "created_at": "2026-12-10 13:07:24.170223"
+          }
+        ],
+        "reservations": [
+          {
+            "id": "43f5592c-efd1-49e5-9047-c5286c0bf853",
+            "pan": "4000006219971578",
+            "reservation_amount": "1500",
+            "rrn": "634400001000",
+            "status": "ROLLED_BACK",
+            "created_at": "2026-12-10 16:07:25.068447",
+            "updated_at": "2026-12-10 16:07:25.55522"
+          }
+        ],
+        "reservation_rollbacks": [
+          {
+            "id": "9b2bb563-e376-4ef1-87a6-931ddf7d9bed",
+            "reservation_id": "43f5592c-efd1-49e5-9047-c5286c0bf853",
+            "pan": "4000006219971578",
+            "rollback_amount": "1500",
+            "rrn": "634400001000",
+            "created_at": "2026-12-10 16:07:25.068447"
+          },
+          {
+            "id": "a67db4d0-fbc0-4ae8-bb7b-f147bf330acb",
+            "reservation_id": "43f5592c-efd1-49e5-9047-c5286c0bf853",
+            "pan": "4000006219971578",
+            "rollback_amount": "1500",
+            "rrn": "634400001000",
+            "created_at": "2026-12-10 16:07:25.068447"
+          }
+        ],
+        "limit_usage": [
+          {
+            "id": "41fd2b67-6f0c-4090-9ffe-424ee1183985",
+            "daily_amount": "1500.00",
+            "monthly_amount": "1500.00",
+            "pan": "4000006219971578",
+            "updated_at": "2026-12-10 16:07:24.91851",
+            "usage_date": "2026-12-10"
+          }
+        ],
+        "transactions": [
+          {
+            "id": "c532f642-c628-495a-b5d3-1c22071d7ff4",
+            "mti": "0100",
+            "stan": "816950",
+            "rrn": "634400001000",
+            "pan": "4000006219971578",
+            "processing_code": "000000",
+            "amount": "1500",
+            "currency_code": "643",
+            "terminal_id": "3CEC344B",
+            "terminal_type": "POS",
+            "merchant_id": "MERCH23B1EB44DF",
+            "mcc": "5411",
+            "acquirer_id": "ACQ001",
+            "issuer_id": "ISS001",
+            "acquiring_fee": null,
+            "status": "APPROVED",
+            "decline_reason": null,
+            "auth_code": "PQ0MSL",
+            "processing_time_ms": "393",
+            "transmission_date_time": "2026-12-10 13:00:00.0",
+            "created_at": "2026-12-10 16:07:25.141861"
+          }
+        ],
+        "notifications": [
+          {
+            "id": "ad3f4653-da07-4414-9afa-e5b62181bb89",
+            "event_type": "CardServicePatchEvent",
+            "routing_key": "card.CardServicePatchEvent",
+            "payload": "{\"pan\": \"4000006219971578\"}",
+            "received_at": "2026-12-10 16:07:24.555442"
+          },
+          {
+            "id": "495d5c34-96db-413b-8f85-9d19bfcdb8a6",
+            "event_type": "CardServiceReserveEvent",
+            "routing_key": "card.CardServiceReserveEvent",
+            "payload": "{\"pan\": \"4000006219971578\", \"rrn\": \"634400001000\", \"amount\": 1500}",
+            "received_at": "2026-12-10 16:07:25.570715"
+          },
+          {
+            "id": "0039c48b-4dce-4716-9383-d922086cd0c9",
+            "event_type": "CardServiceRollbackEvent",
+            "routing_key": "card.CardServiceRollbackEvent",
+            "payload": "{\"pan\": \"4000006219971578\", \"rrn\": \"634400001000\", \"amount\": 1500}",
+            "received_at": "2026-12-10 16:07:25.580792"
+          }
+        ]
+      },
+      "rollback-repeated-request": {
+        "body": {
+          "amount": 1500,
+          "rrn": "634400001000",
+          "pan": "4000006219971578"
+        },
+        "url": "http://127.0.0.1:32814/api/cards/4000006219971578/rollback",
+        "method": "POST"
+      },
+      "rollback-repeated-response": {
+        "body": {
+          "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+          "pan": "4000006219971578",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 5000,
+          "monthlyLimit": 20000,
+          "availableBalance": 11500,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:07:24.170223Z"
+        },
+        "httpStatus": 200
+      },
+      "rollback-request": {
+        "body": {
+          "amount": 1500,
+          "rrn": "634400001000",
+          "pan": "4000006219971578"
+        },
+        "url": "http://127.0.0.1:32814/api/cards/4000006219971578/rollback",
+        "method": "POST"
+      },
+      "rollback-response": {
+        "body": {
+          "id": "d3890a6c-1d60-46f3-8afd-dff400796af7",
+          "pan": "4000006219971578",
+          "bin": "400000",
+          "cardholderName": "IVAN SIDYAKIN",
+          "expiryDate": "2029-12",
+          "status": "ACTIVE",
+          "currencyCode": "643",
+          "dailyLimit": 5000,
+          "monthlyLimit": 20000,
+          "availableBalance": 10000,
+          "issuerId": "ISS001",
+          "createdAt": "2026-12-10T13:07:24.170223Z"
+        },
+        "httpStatus": 200
+      }
+    }
+  }
+}

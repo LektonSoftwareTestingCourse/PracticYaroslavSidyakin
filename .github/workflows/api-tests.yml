@@ -1,0 +1,41 @@
+name: API tests
+
+on:
+  push:
+    paths:
+      - 'services/**'
+      - 'scripts/run-api-tests*'
+      - 'scripts/prove-api-tests.py'
+      - '.github/workflows/api-tests.yml'
+  pull_request:
+    paths:
+      - 'services/**'
+      - 'scripts/run-api-tests*'
+      - 'scripts/prove-api-tests.py'
+      - '.github/workflows/api-tests.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: api-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Prove fault detection and run three consecutive API test suites
+        run: bash scripts/run-api-tests.sh --proofs --diagnostics
+      - name: Upload API test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-results
+          path: services/api-tests/target/runs/
+          if-no-files-found: error

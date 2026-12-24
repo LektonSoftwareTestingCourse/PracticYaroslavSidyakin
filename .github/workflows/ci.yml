@@ -1,18 +1,11 @@
 name: CI Pipeline
 
-# Каждый студент работает в своём отдельном репозитории (Practic{Имя}{Фамилия}).
-# Это ЛЁГКИЙ пайплайн: он гоняется на каждый push и проверяет только линтеры,
-# компиляцию Java-модулей и сборку frontend. Секреты и вход в registry не требуются.
-#
-# Тяжёлые проверки (docker build + smoke/e2e/load-smoke) вынесены в
-# practice-run.yml и запускаются вручную через workflow_dispatch — см.
-# docs/submission-guide.md. Так мы не расходуем Actions-минуты на docker-сборку
-# при каждом коммите.
-#
-# Студенческие тесты не предназначены для слияния в main эталонного репозитория.
-# PR — только для инфраструктурных изменений от преподавателей в эталонном репозитории.
+permissions:
+  contents: read
+  actions: read
 
 on:
+  workflow_dispatch:
   push:
     branches:
     - '**'
@@ -33,6 +26,8 @@ on:
     - 'scripts/smoke-test.sh'
     - 'scripts/smoke-test.ps1'
     - 'scripts/load-smoke.sh'
+    - 'scripts/ci/**'
+    - '.pre-commit-config.yaml'
     - 'tz/**'
 
 # Отменяем предыдущие незавершённые прогоны в том же репозитории/ветке.
@@ -95,8 +90,60 @@ jobs:
     - name: Run java linter
       run: mvn -B -f services/pom.xml -P${{ matrix.service }} org.apache.maven.plugins:maven-checkstyle-plugin:check
 
-    - name: Build services (tests skipped until students add them)
-      run: mvn -f services/pom.xml -P${{ matrix.service }} install -Dcheckstyle.skip=true -DskipTests
+    - name: Build services and run unit tests
+      run: mvn -B -f services/pom.xml -P${{ matrix.service }} verify
+
+    - name: Generate Allure report with previous run history
+      if: always() && contains(fromJSON('["gateway","switch","authorization","card-management"]'), matrix.service)
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: >-
+        python3 scripts/ci/allure-report.py --scope ${{ matrix.service }}
+        --results services/${{ matrix.service }}/target/allure-results
+        --output services/${{ matrix.service }}/target/site/allure-maven-plugin
+
+    - name: Upload Allure report
+      if: always() && contains(fromJSON('["gateway","switch","authorization","card-management"]'), matrix.service)
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-report-${{ matrix.service }}
+        path: services/${{ matrix.service }}/target/site/allure-maven-plugin/
+        if-no-files-found: error
+        retention-days: 30
+
+    - name: Upload Allure history
+      if: always() && contains(fromJSON('["gateway","switch","authorization","card-management"]'), matrix.service)
+      uses: actions/upload-artifact@v4
+      with:
+        name: allure-history-${{ matrix.service }}
+        path: services/${{ matrix.service }}/target/site/allure-maven-plugin/history/
+        if-no-files-found: error
+        retention-days: 30
+
+    - name: Upload JaCoCo reports
+      if: always() && contains(fromJSON('["gateway","switch","authorization","card-management"]'), matrix.service)
+      uses: actions/upload-artifact@v4
+      with:
+        name: jacoco-report-${{ matrix.service }}
+        path: services/${{ matrix.service }}/target/site/jacoco/
+        if-no-files-found: error
+        retention-days: 30
+
+  coverage-trend:
+    runs-on: ubuntu-latest
+    needs: java-services
+    steps:
+    - uses: actions/checkout@v4
+    - name: Collect branch coverage from actual CI artifacts
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: python3 scripts/ci/coverage-trend.py --output services/target/practice-8/coverage-trend
+    - uses: actions/upload-artifact@v4
+      with:
+        name: coverage-trend
+        path: services/target/practice-8/coverage-trend/
+        if-no-files-found: error
+        retention-days: 30
 
   frontend-dashboard:
     runs-on: ubuntu-latest

@@ -1,0 +1,171 @@
+services:
+  postgres:
+    container_name: practice7-postgres
+    ports: !override ["127.0.0.1::5432"]
+  rabbitmq:
+    container_name: practice7-rabbitmq
+    image: rabbitmq:3.13-management-alpine
+    ports: !override ["127.0.0.1::5672", "127.0.0.1::15672"]
+  gateway:
+    container_name: practice7-gateway
+    image: practice7/gateway:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: gateway/target/gateway-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  card-management:
+    container_name: practice7-card-management
+    image: practice7/card-management:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: card-management/target/card-management-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+  switch:
+    container_name: practice7-switch
+    image: practice7/switch:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: switch/target/switch-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+  authorization:
+    container_name: practice7-authorization
+    image: practice7/authorization:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: authorization/target/authorization-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  transaction-logger:
+    container_name: practice7-transaction-logger
+    image: practice7/transaction-logger:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: transaction-logger/target/transaction-logger-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  bin-lookup:
+    container_name: practice7-bin-lookup
+    image: practice7/bin-lookup:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: bin-lookup/target/bin-lookup-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  notification-service:
+    container_name: practice7-notification-service
+    image: practice7/notification-service:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: notification-service/target/notification-service-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  merchant-acquirer:
+    container_name: practice7-merchant-acquirer
+    image: practice7/merchant-acquirer:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: merchant-acquirer/target/merchant-acquirer-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
+      SPRING_FLYWAY_TABLE: merchant_acquirer_schema_history
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s

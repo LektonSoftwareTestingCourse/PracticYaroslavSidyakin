@@ -1,0 +1,242 @@
+{
+  "status": "success",
+  "data": {
+    "activeTargets": [
+      {
+        "discoveredLabels": {
+          "__address__": "authorization:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "authorization",
+          "job": "authorization"
+        },
+        "labels": {
+          "application": "authorization",
+          "instance": "authorization:8080",
+          "job": "authorization"
+        },
+        "scrapePool": "authorization",
+        "scrapeUrl": "http://authorization:8080/actuator/prometheus",
+        "globalUrl": "http://authorization:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:44.394019633Z",
+        "lastScrapeDuration": 0.043365422,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "card-management:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "card-management",
+          "job": "card-management"
+        },
+        "labels": {
+          "application": "card-management",
+          "instance": "card-management:8080",
+          "job": "card-management"
+        },
+        "scrapePool": "card-management",
+        "scrapeUrl": "http://card-management:8080/actuator/prometheus",
+        "globalUrl": "http://card-management:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:46.648531275Z",
+        "lastScrapeDuration": 0.097252892,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "gateway:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "gateway",
+          "job": "gateway"
+        },
+        "labels": {
+          "application": "gateway",
+          "instance": "gateway:8080",
+          "job": "gateway"
+        },
+        "scrapePool": "gateway",
+        "scrapeUrl": "http://gateway:8080/actuator/prometheus",
+        "globalUrl": "http://gateway:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:42.607153747Z",
+        "lastScrapeDuration": 0.151518751,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "load-observer:8080",
+          "__metrics_path__": "/__observer/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "job": "load-observer"
+        },
+        "labels": {
+          "instance": "load-observer:8080",
+          "job": "load-observer"
+        },
+        "scrapePool": "load-observer",
+        "scrapeUrl": "http://load-observer:8080/__observer/metrics",
+        "globalUrl": "http://load-observer:8080/__observer/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:43.318796733Z",
+        "lastScrapeDuration": 0.002946359,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "merchant-acquirer:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "merchant-acquirer",
+          "job": "merchant-acquirer"
+        },
+        "labels": {
+          "application": "merchant-acquirer",
+          "instance": "merchant-acquirer:8080",
+          "job": "merchant-acquirer"
+        },
+        "scrapePool": "merchant-acquirer",
+        "scrapeUrl": "http://merchant-acquirer:8080/actuator/prometheus",
+        "globalUrl": "http://merchant-acquirer:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:45.868730865Z",
+        "lastScrapeDuration": 0.04632333,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "rabbitmq:15692",
+          "__metrics_path__": "/metrics",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "rabbitmq",
+          "job": "rabbitmq"
+        },
+        "labels": {
+          "application": "rabbitmq",
+          "instance": "rabbitmq:15692",
+          "job": "rabbitmq"
+        },
+        "scrapePool": "rabbitmq",
+        "scrapeUrl": "http://rabbitmq:15692/metrics",
+        "globalUrl": "http://rabbitmq:15692/metrics",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:45.397943258Z",
+        "lastScrapeDuration": 0.128342129,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "switch:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "switch",
+          "job": "switch"
+        },
+        "labels": {
+          "application": "switch",
+          "instance": "switch:8080",
+          "job": "switch"
+        },
+        "scrapePool": "switch",
+        "scrapeUrl": "http://switch:8080/actuator/prometheus",
+        "globalUrl": "http://switch:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:43.297708854Z",
+        "lastScrapeDuration": 0.284562522,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "terminal-simulator:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "terminal-simulator",
+          "job": "terminal-simulator"
+        },
+        "labels": {
+          "application": "terminal-simulator",
+          "instance": "terminal-simulator:8080",
+          "job": "terminal-simulator"
+        },
+        "scrapePool": "terminal-simulator",
+        "scrapeUrl": "http://terminal-simulator:8080/actuator/prometheus",
+        "globalUrl": "http://terminal-simulator:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:46.583544946Z",
+        "lastScrapeDuration": 0.021951767,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      },
+      {
+        "discoveredLabels": {
+          "__address__": "transaction-logger:8080",
+          "__metrics_path__": "/actuator/prometheus",
+          "__scheme__": "http",
+          "__scrape_interval__": "5s",
+          "__scrape_timeout__": "5s",
+          "application": "transaction-logger",
+          "job": "transaction-logger"
+        },
+        "labels": {
+          "application": "transaction-logger",
+          "instance": "transaction-logger:8080",
+          "job": "transaction-logger"
+        },
+        "scrapePool": "transaction-logger",
+        "scrapeUrl": "http://transaction-logger:8080/actuator/prometheus",
+        "globalUrl": "http://transaction-logger:8080/actuator/prometheus",
+        "lastError": "",
+        "lastScrape": "2026-12-17T16:19:44.890233277Z",
+        "lastScrapeDuration": 0.079110201,
+        "health": "up",
+        "scrapeInterval": "5s",
+        "scrapeTimeout": "5s"
+      }
+    ],
+    "droppedTargets": [],
+    "droppedTargetCounts": {
+      "authorization": 0,
+      "card-management": 0,
+      "gateway": 0,
+      "load-observer": 0,
+      "merchant-acquirer": 0,
+      "rabbitmq": 0,
+      "switch": 0,
+      "terminal-simulator": 0,
+      "transaction-logger": 0
+    }
+  }
+}

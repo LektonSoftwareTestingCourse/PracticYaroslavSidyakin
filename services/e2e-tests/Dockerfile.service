@@ -1,0 +1,5 @@
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+ARG JAR
+COPY ${JAR} /app/service.jar
+ENTRYPOINT ["java", "-jar", "/app/service.jar"]

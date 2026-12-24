@@ -30,12 +30,70 @@
         <lombok.version>1.18.38</lombok.version>
         <checkstyle.version>3.6.0</checkstyle.version>
         <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
+        <jacoco.version>0.8.15</jacoco.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
+        <jacocoArgLine></jacocoArgLine>
+        <allureExecutorName>Local verification</allureExecutorName>
+        <allureExecutorType>local</allureExecutorType>
+        <allureBuildName>Local verification</allureBuildName>
+        <allureBuildOrder>1</allureBuildOrder>
+        <allureBuildUrl></allureBuildUrl>
+        <allure.version>2.29.1</allure.version>
+        <allure.report.version>2.29.0</allure.report.version>
+        <allureResultsDirectory>${project.build.directory}/allure-results</allureResultsDirectory>
+        <allureReportDirectory>${project.build.directory}/site/allure-maven-plugin</allureReportDirectory>
         <!-- E2E require docker compose; enabled via -Pe2e-tests -->
         <skipE2eTests>true</skipE2eTests>
     </properties>
 
 
     <profiles>
+        <profile>
+            <id>integration-tests</id>
+            <modules>
+                <module>common</module>
+                <module>card-management</module>
+                <module>authorization</module>
+                <module>transaction-logger</module>
+                <module>switch</module>
+            </modules>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <version>3.5.2</version>
+                        <configuration>
+                            <includes>
+                                <include>**/*IT.java</include>
+                            </includes>
+                            <argLine>-Xmx384m -XX:+EnableDynamicAgentLoading</argLine>
+                            <forkCount>1</forkCount>
+                            <reuseForks>false</reuseForks>
+                            <systemPropertyVariables>
+                                <junit.jupiter.execution.parallel.enabled>false</junit.jupiter.execution.parallel.enabled>
+                                <spring.amqp.deserialization.trust.all>true</spring.amqp.deserialization.trust.all>
+                                <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+                            </systemPropertyVariables>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>integration-test</goal>
+                                    <goal>verify</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>api-tests</id>
+            <modules>
+                <module>api-tests</module>
+            </modules>
+        </profile>
         <!-- Профиль для сборки всех модулей (по умолчанию) -->
         <profile>
             <id>all</id>
@@ -97,6 +155,7 @@
         <profile>
             <id>e2e-tests</id>
             <modules>
+                <module>common</module>
                 <module>e2e-tests</module>
             </modules>
             <properties>
@@ -160,6 +219,13 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-bom</artifactId>
+                <version>${allure.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
                 <groupId>org.springdoc</groupId>
                 <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
                 <version>${springdoc.version}</version>
@@ -182,6 +248,45 @@
     <build>
         <pluginManagement>
             <plugins>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco.version}</version>
+                    <configuration>
+                        <propertyName>jacocoArgLine</propertyName>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>coverage-agent</id>
+                            <goals>
+                                <goal>prepare-agent</goal>
+                            </goals>
+                        </execution>
+                        <execution>
+                            <id>coverage-report</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>report</goal>
+                            </goals>
+                            <configuration>
+                                <formats>
+                                    <format>HTML</format>
+                                    <format>XML</format>
+                                </formats>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <argLine>@{jacocoArgLine} -XX:+EnableDynamicAgentLoading</argLine>
+                        <systemPropertyVariables>
+                            <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+                        </systemPropertyVariables>
+                    </configuration>
+                </plugin>
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>
@@ -244,6 +349,25 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-checkstyle-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>io.qameta.allure</groupId>
+                <artifactId>allure-maven</artifactId>
+                <version>2.12.0</version>
+                <configuration>
+                    <reportVersion>${allure.report.version}</reportVersion>
+                    <resultsDirectory>${allureResultsDirectory}</resultsDirectory>
+                    <reportDirectory>${allureReportDirectory}</reportDirectory>
+                    <installDirectory>${project.build.directory}/allure-cli</installDirectory>
+                    <executorInfo>
+                        <name>${allureExecutorName}</name>
+                        <type>${allureExecutorType}</type>
+                        <buildName>${allureBuildName}</buildName>
+                        <buildOrder>${allureBuildOrder}</buildOrder>
+                        <buildUrl>${allureBuildUrl}</buildUrl>
+                        <reportUrl>${allureBuildUrl}</reportUrl>
+                    </executorInfo>
+                </configuration>
             </plugin>
         </plugins>
     </build>

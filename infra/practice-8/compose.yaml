@@ -1,0 +1,235 @@
+services:
+  postgres:
+    container_name: practice8-postgres
+    ports: !override ["127.0.0.1::5432"]
+  rabbitmq:
+    container_name: practice8-rabbitmq
+    image: rabbitmq:3.13-management-alpine
+    ports: !override ["127.0.0.1::5672", "127.0.0.1::15672", "127.0.0.1::15692"]
+  gateway:
+    container_name: practice8-gateway
+    image: practice8/gateway:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: gateway/target/gateway-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  card-management:
+    container_name: practice8-card-management
+    image: practice8/card-management:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: card-management/target/card-management-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+  switch:
+    container_name: practice8-switch
+    image: practice8/switch:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: switch/target/switch-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/actuator/health"]
+  authorization:
+    container_name: practice8-authorization
+    image: practice8/authorization:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: authorization/target/authorization-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  transaction-logger:
+    container_name: practice8-transaction-logger
+    image: practice8/transaction-logger:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: transaction-logger/target/transaction-logger-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  bin-lookup:
+    container_name: practice8-bin-lookup
+    image: practice8/bin-lookup:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: bin-lookup/target/bin-lookup-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  notification-service:
+    container_name: practice8-notification-service
+    image: practice8/notification-service:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: notification-service/target/notification-service-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  merchant-acquirer:
+    container_name: practice8-merchant-acquirer
+    image: practice8/merchant-acquirer:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: merchant-acquirer/target/merchant-acquirer-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      SPRING_FLYWAY_TABLE: merchant_acquirer_schema_history
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  terminal-simulator:
+    container_name: practice8-terminal-simulator
+    image: practice8/terminal-simulator:local
+    pull_policy: never
+    build: !override
+      context: ./services
+      dockerfile: e2e-tests/Dockerfile.service
+      args:
+        JAR: terminal-simulator/target/terminal-simulator-1.0.0.jar
+    ports: !override ["127.0.0.1::8080"]
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms32m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:ActiveProcessorCount=1
+      SERVER_SHUTDOWN: immediate
+      SPRING_CONFIG_IMPORT: ""
+      GATEWAY_URL: http://load-observer:8080
+    healthcheck:
+      interval: 3s
+      timeout: 5s
+      retries: 60
+      start_period: 30s
+  autoscaler:
+    profiles: !override ["manual-autoscaler"]
+  dashboard:
+    container_name: practice8-dashboard
+    image: practice8/dashboard:local
+    pull_policy: never
+    ports: !override ["127.0.0.1::3000"]
+  prometheus:
+    container_name: practice8-prometheus
+    ports: !override ["127.0.0.1::9090"]
+    volumes: !override
+      - ./infra/practice-8/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  grafana:
+    container_name: practice8-grafana
+    ports: !override ["127.0.0.1::3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: practice8
+      GF_SECURITY_ADMIN_PASSWORD: practice8
+      GF_USERS_DEFAULT_THEME: light
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes: !override
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./infra/grafana/provisioning/dashboards:/etc/grafana/shared-dashboards:ro
+      - ./infra/practice-8/grafana:/etc/grafana/provisioning/dashboards:ro
+      - ./infra/practice-8/load-dashboard.json:/etc/grafana/practice8/load-dashboard.json:ro
+  loki:
+    container_name: practice8-loki
+    ports: !override ["127.0.0.1::3100"]
+  promtail:
+    container_name: practice8-promtail
+    volumes: !override
+      - ./infra/practice-8/promtail.yml:/etc/promtail/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+  load-observer:
+    image: python:3.13-alpine
+    container_name: practice8-load-observer
+    command: ["python", "/app/observer.py"]
+    environment:
+      UPSTREAM: http://gateway:8080
+      EVIDENCE: /evidence/requests.jsonl
+    volumes:
+      - ./infra/practice-8/observer.py:/app/observer.py:ro
+      - ./services/target/practice-8/load:/evidence
+    ports: ["127.0.0.1::8080"]
+    networks: [smp-network]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/__observer/ready')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

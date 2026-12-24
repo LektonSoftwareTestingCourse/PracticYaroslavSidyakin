@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-17",
+  "base_commit": "b9e0c52",
+  "business_source_changes": false,
+  "unit": {
+    "gateway": {
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_covered": 37,
+      "branch_missed": 129
+    },
+    "switch": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_covered": 61,
+      "branch_missed": 11
+    },
+    "authorization": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_covered": 19,
+      "branch_missed": 89
+    },
+    "card-management": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_covered": 38,
+      "branch_missed": 181
+    }
+  },
+  "switch_gate": {
+    "minimum": 0.7,
+    "result": "passed"
+  },
+  "integration": {
+    "run-1": [
+      "CardRepositoryIT: 3, failures=0, errors=0, skipped=0",
+      "LimitUsageRepositoryIT: 4, failures=0, errors=0, skipped=0",
+      "TransactionLogListenerIT: 1, failures=0, errors=0, skipped=0",
+      "TransactionFlowIT: 1, failures=0, errors=0, skipped=0"
+    ],
+    "run-2": [
+      "CardRepositoryIT: 3, failures=0, errors=0, skipped=0",
+      "LimitUsageRepositoryIT: 4, failures=0, errors=0, skipped=0",
+      "TransactionLogListenerIT: 1, failures=0, errors=0, skipped=0",
+      "TransactionFlowIT: 1, failures=0, errors=0, skipped=0"
+    ]
+  },
+  "allure_gateway": {
+    "local_runs": 2,
+    "tests_per_run": 68,
+    "history_points": 2
+  },
+  "initial_e2e_attempt": {
+    "tests": 5,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "notes": "Two HTTP timeouts and one notification timeout during concurrent frontend build; raw evidence retained under services/target/practice-8/e2e-initial-attempt."
+  },
+  "ci_status": "Not run before user push; local runs are not CI history.",
+  "e2e": {
+    "normal-1": {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "47.934"
+    },
+    "normal-2": {
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "40.229"
+    }
+  },
+  "allure_e2e": {
+    "statistic": {
+      "failed": 0,
+      "broken": 0,
+      "skipped": 0,
+      "passed": 5,
+      "unknown": 0,
+      "total": 5
+    },
+    "local_history_points": 2,
+    "attachments": 82
+  },
+  "load": {
+    "transactions": 1497,
+    "measurement_seconds": 301.0140709877014,
+    "errors": 0,
+    "unique_stan": 1497,
+    "logger_received": 1497,
+    "result": "passed",
+    "evidence": "load/summary.json"
+  }
+}

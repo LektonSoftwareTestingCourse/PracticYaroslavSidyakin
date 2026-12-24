@@ -1,0 +1,51 @@
+{
+  "date_utc": "2026-12-17T16:27:09.357953+00:00",
+  "target_rps": 5,
+  "warmup_seconds": 120,
+  "start": 1797524520.398811,
+  "end": 1797524821.412882,
+  "measurement_seconds": 301.0140709877014,
+  "transactions": 1497,
+  "response_codes": {
+    "00": 1497
+  },
+  "errors": 0,
+  "error_percent": 0.0,
+  "achieved_rps": 4.973189442898711,
+  "client_p95_seconds": 0.08605152300015106,
+  "client_max_seconds": 0.6597649400000591,
+  "warmup_transactions": 581,
+  "unique_stan": 1497,
+  "unique_stan_whole_session": 2078,
+  "session_transactions": 2078,
+  "logger_expected": 1497,
+  "logger_received": 1497,
+  "logger_missing": [],
+  "tail_check_seconds": 2.0116248999984236,
+  "final_queues": [
+    {
+      "name": "card-notifications",
+      "messages_ready": 0,
+      "messages_unacknowledged": 0,
+      "consumers": 1
+    },
+    {
+      "name": "card-notifications-dlq",
+      "messages_ready": 0,
+      "messages_unacknowledged": 0,
+      "consumers": 0
+    },
+    {
+      "name": "transaction-log",
+      "messages_ready": 0,
+      "messages_unacknowledged": 0,
+      "consumers": 1
+    },
+    {
+      "name": "transaction-log-dlq",
+      "messages_ready": 0,
+      "messages_unacknowledged": 0,
+      "consumers": 0
+    }
+  ]
+}
