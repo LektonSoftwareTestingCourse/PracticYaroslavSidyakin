@@ -2,7 +2,7 @@
 
 ## 1. Контекст и цель тестирования
 
-Проверяется обработка покупки: Gateway → Switch → Authorization → Cards, затем публикация в RabbitMQ, сохранение в Logger и отправка уведомлений. Цель — проверить решение по операции, изменения баланса и лимитов, доставку сообщений. Стенд локальный, данные тестовые.
+Проверяется обработка покупки: Gateway → Switch → Authorization → Cards, затем публикация в RabbitMQ, сохранение в Logger и отправка уведомлений. Цель — проверить решение по операции, изменения баланса и лимитов, доставку сообщений. Автотесты выполняются локально и в GitHub Actions, нагрузочный прогон — на локальном стенде. Данные тестовые.
 
 [В практике 2](../practice-2/test-strategy.md) планировалось тестирование Authorization и Cards. За семестр unit-тесты добавлены также для Gateway и Switch, API-тесты охватили HTTP-интерфейсы проекта. Интеграционные тесты работают с PostgreSQL и RabbitMQ, E2E проверяют ответ, состояние БД и асинхронный след.
 
@@ -58,26 +58,35 @@
 
 [CI Pipeline](../../.github/workflows/ci.yml) формирует четыре unit-отчёта. [E2E workflow](../../.github/workflows/e2e-tests.yml) собирает отчёт пяти сценариев с запросами, ответами и снимками БД по второму прогону основной сборки внутри job.
 
-[Скрипт Allure](../../scripts/ci/allure-report.py) переносит историю из предыдущего запуска той же ветки. Артефакты `allure-report-{service}`, `allure-report-e2e` и `allure-history-*` хранятся 30 дней.
+[Скрипт Allure](../../scripts/ci/allure-report.py) переносит историю из предыдущего запуска той же ветки. На ветке `practice-8` успешно завершены три отдельных CI Pipeline и два E2E-запуска. В последних unit-отчётах по три точки истории, в E2E — две.
 
-Локально выполнены два прогона Gateway по 68 успешных тестов, в Trend появились две точки: [скриншот](img/allure-local-history.jpg), [результаты проверки](evidence/local-checks.json).
+| Набор | Успешные тесты | Точек истории CI | Опубликованный отчёт |
+|---|---:|---:|---|
+| Gateway | 68 | 3 | [Allure Gateway](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689879491/artifacts/17810935749) |
+| Switch | 67 | 3 | [Allure Switch](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689879491/artifacts/17811170625) |
+| Authorization | 35 | 3 | [Allure Authorization](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689879491/artifacts/17810816219) |
+| Cards | 33 | 3 | [Allure Cards](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689879491/artifacts/17810591879) |
+| E2E | 5 | 2 | [Allure E2E](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689354587/artifacts/17809444642) |
 
-История двух отдельных запусков GitHub Actions пока не подтверждена. После отправки ветки нужно проверить Trend и добавить прямые ссылки на опубликованные отчёты: [CI Pipeline](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/workflows/ci.yml?query=branch%3Apractice-8), [E2E](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/workflows/e2e-tests.yml?query=branch%3Apractice-8).
+В последнем CI прошли все 203 unit-теста, ошибок и пропусков нет. В [первом E2E-запуске](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51687909608) и [втором](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689354587) пройдено по пять сценариев. Запросы, ответы и снимки БД доступны во вложениях E2E-отчёта. Артефакты Allure хранятся 30 дней.
+
+HTML-отчёт Gateway проверен в браузере: 68 успешных тестов и история первых двух CI-запусков.
+
+![Allure Gateway: история CI №9 и №10](img/allure-ci-history.jpg)
 
 ### Тренд branch coverage
 
-[Скрипт покрытия](../../scripts/ci/coverage-trend.py) собирает общий показатель branch coverage каждого модуля по трём последним полным CI-прогонам ветки. Таблица со ссылками на запуски сохраняется в Summary job `coverage-trend` и в одноимённом артефакте. Три CI-прогона ещё не подтверждены.
+[Скрипт покрытия](../../scripts/ci/coverage-trend.py) собрал общий показатель branch coverage каждого модуля по трём CI-прогонам ветки `practice-8`. Все три завершились успешно.
 
-Локальное измерение:
+| Прогон | Gateway | Switch | Authorization | Cards |
+|---|---:|---:|---:|---:|
+| [CI №9](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51687909512) | 22,29% | 84,72% | 17,59% | 17,35% |
+| [CI №10](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689333635) | 22,29% | 84,72% | 17,59% | 17,35% |
+| [CI №11](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689879491) | 22,29% | 84,72% | 17,59% | 17,35% |
 
-| Модуль | Покрытые ветви / всего | Branch coverage |
-|---|---:|---:|
-| Gateway | 37/166 | 22,29% |
-| Switch | 61/72 | 84,72% |
-| Authorization | 19/108 | 17,59% |
-| Cards | 38/219 | 17,35% |
+Исходные счётчики JaCoCo и таблица со ссылками сохранены в артефакте [coverage-trend](https://github.com/LektonSoftwareTestingCourse/PracticYaroslavSidyakin/actions/runs/51689879491/artifacts/17811305070). В нём подтверждены все три запуска: `Complete CI runs available: 3/3`.
 
-В таблице учтено покрытие всего модуля unit-тестами. Контроллеры и адаптеры БД в основном проверяются на других уровнях, что объясняет низкие общие значения Gateway, Authorization и Cards. Gate Switch ≥70% пройден. По одному измерению нельзя оценить тренд; покрытие также не подтверждает корректность конкурентных операций и доставки сообщений — риски R3/R4 проверяются отдельно.
+Покрытие стабильно: между запусками код и набор тестов не менялись. В таблице учтены ветви всего модуля, выполненные unit-тестами. Контроллеры и адаптеры БД в основном проверяются на других уровнях, поэтому общие значения Gateway, Authorization и Cards низкие. Switch покрывает 61 из 72 ветвей — 84,72%; Gate ≥70% пройден во всех трёх запусках. Конкурентные операции и восстановление доставки остаются отдельными рисками R3/R4.
 
 ### Нагрузочный smoke
 
@@ -95,7 +104,6 @@
 | Capacity, stress, soak | По заданию требуется только 5-минутный smoke | Предел пропускной способности и утечки за часы неизвестны |
 | UI Dashboard и WebSocket | Основной объект — процессинг и след через API/БД | Ошибки визуализации и клиентских подписок |
 | Все документированные контракты | В диагностике практики 5 выявлены 35 расхождений с ожиданиями; согласование контракта не завершено | Клиенты могут получать неожиданные статусы и данные |
-| История Allure и тренд покрытия в CI | Результаты отдельных запусков Actions ещё не подтверждены | Выполнение части А пока не подтверждено |
 
 ## 7. Рекомендации
 
@@ -103,4 +111,3 @@
 2. Для R3 проверить перезапуск RabbitMQ и Logger во время публикации. Сверить операции по идентификаторам и проверить дубликаты, чтобы определить поведение доставки после восстановления.
 3. Согласовать DTO, OpenAPI и ожидаемые статусы по 35 расхождениям практики 5. После согласования включить диагностические проверки в основной набор и контролировать совместимость API.
 4. Для R6 повторять smoke с тем же профилем и ресурсами стенда. Это позволит сравнивать задержки и throughput между версиями.
-5. Подтвердить часть А: выполнить три CI Pipeline и два E2E-запуска, проверить историю Allure и добавить таблицу покрытия со ссылками на прогоны.
